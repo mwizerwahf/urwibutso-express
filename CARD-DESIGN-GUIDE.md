@@ -1,9 +1,11 @@
 # 🎯 Modern Premium Card Design System
+
 ## Professional & Attractive Card Components
 
 ---
 
 ## 📋 Table of Contents
+
 1. [Quick Start](#quick-start)
 2. [Card Types](#card-types)
 3. [Installation](#installation)
@@ -17,15 +19,19 @@
 ## 🚀 Quick Start
 
 ### Step 1: Link the CSS File
+
 Add this to your HTML `<head>`:
+
 ```html
-<link rel="stylesheet" href="/urwibutso_exx/assets/css/cards.css">
+<link rel="stylesheet" href="/urwibutso_exx/assets/css/cards.css" />
 ```
 
 ### Step 2: Use Card Components
+
 Simply use the card classes in your HTML markup. See examples below.
 
 ### Step 3: Optional JavaScript
+
 Add interactivity with the included JavaScript snippets for like buttons, cart interactions, etc.
 
 ---
@@ -33,7 +39,9 @@ Add interactivity with the included JavaScript snippets for like buttons, cart i
 ## 🎨 Card Types
 
 ### 1. **Product Cards** (Premium Style)
+
 Best for: Product catalogs, shopping grids
+
 - Beautiful hover effects with image zoom
 - Discount badge with icon
 - Wishlist/Like button
@@ -42,7 +50,9 @@ Best for: Product catalogs, shopping grids
 - Add to cart button with ripple effect
 
 ### 2. **Featured Product Cards** (Wide Format)
+
 Best for: Hero products, highlighted items
+
 - Two-column layout (responsive)
 - Detailed description
 - Product specifications with icons
@@ -51,7 +61,9 @@ Best for: Hero products, highlighted items
 - Premium gradient background
 
 ### 3. **Category Cards** (Image Overlay Style)
+
 Best for: Category browsing, navigation
+
 - Image with overlay gradient
 - Item count display
 - Smooth image zoom on hover
@@ -59,7 +71,9 @@ Best for: Category browsing, navigation
 - Mobile responsive
 
 ### 4. **Testimonial Cards** (Premium Styling)
+
 Best for: Reviews, customer feedback, social proof
+
 - Quotation mark decoration
 - Star ratings
 - Author avatar with border
@@ -68,7 +82,9 @@ Best for: Reviews, customer feedback, social proof
 - Border top separator
 
 ### 5. **Deal/Promo Cards** (Eye-Catching)
+
 Best for: Special offers, flash sales, promotions
+
 - Gradient background (primary color)
 - Animated background circles
 - Deal label/badge
@@ -81,50 +97,55 @@ Best for: Special offers, flash sales, promotions
 ## 📦 Installation
 
 ### Files Created:
+
 - `assets/css/cards.css` - Main stylesheet with all card designs
 - `card-showcase.html` - Live demo/reference page
 
 ### Integration Steps:
 
 #### 1. Update Your Header/Footer
+
 Add the card CSS link to your `includes/header.php`:
+
 ```html
-<link rel="stylesheet" href="/urwibutso_exx/assets/css/cards.css">
+<link rel="stylesheet" href="/urwibutso_exx/assets/css/cards.css" />
 ```
 
 #### 2. Use in Existing Pages
 
 **For index.php (Homepage):**
+
 ```html
 <!-- Replace existing product card markup with new structure -->
 <div class="product-card">
-    <div class="product-image-container">
-        <img src="product-image.jpg" alt="Product" class="product-image">
-        <span class="discount-badge">-20%</span>
-        <button class="product-like-btn">♡</button>
+  <div class="product-image-container">
+    <img src="product-image.jpg" alt="Product" class="product-image" />
+    <span class="discount-badge">-20%</span>
+    <button class="product-like-btn">♡</button>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Category Name</div>
+    <h3 class="product-name">Product Name</h3>
+    <div class="product-rating">
+      <span class="rating-stars">★★★★★</span>
+      <span class="rating-count">(123)</span>
     </div>
-    <div class="product-info">
-        <div class="product-category">Category Name</div>
-        <h3 class="product-name">Product Name</h3>
-        <div class="product-rating">
-            <span class="rating-stars">★★★★★</span>
-            <span class="rating-count">(123)</span>
-        </div>
-        <div class="product-price-section">
-            <span class="product-price">$19.99</span>
-            <span class="product-original-price">$29.99</span>
-            <span class="product-savings">Save $10</span>
-        </div>
-        <button class="add-to-cart-btn">🛒 Add to Cart</button>
+    <div class="product-price-section">
+      <span class="product-price">$19.99</span>
+      <span class="product-original-price">$29.99</span>
+      <span class="product-savings">Save $10</span>
     </div>
+    <button class="add-to-cart-btn">🛒 Add to Cart</button>
+  </div>
 </div>
 ```
 
 **For products.php:**
+
 ```html
 <!-- Use the same product-card structure -->
 <div class="products-display">
-    <!-- Product cards generated from API -->
+  <!-- Product cards generated from API -->
 </div>
 ```
 
@@ -133,124 +154,139 @@ Add the card CSS link to your `includes/header.php`:
 ## 💡 Usage Examples
 
 ### Example 1: Product Card (Basic)
+
 ```html
 <div class="product-card">
-    <div class="product-image-container">
-        <img src="/images/coffee.jpg" alt="Coffee" class="product-image">
-        <button class="product-like-btn">♡</button>
+  <div class="product-image-container">
+    <img src="/images/coffee.jpg" alt="Coffee" class="product-image" />
+    <button class="product-like-btn">♡</button>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Beverages</div>
+    <h3 class="product-name">Arabica Coffee Blend</h3>
+    <div class="product-price-section">
+      <span class="product-price">$12.99</span>
     </div>
-    <div class="product-info">
-        <div class="product-category">Beverages</div>
-        <h3 class="product-name">Arabica Coffee Blend</h3>
-        <div class="product-price-section">
-            <span class="product-price">$12.99</span>
-        </div>
-        <button class="add-to-cart-btn">🛒 Add to Cart</button>
-    </div>
+    <button class="add-to-cart-btn">🛒 Add to Cart</button>
+  </div>
 </div>
 ```
 
 ### Example 2: Product Card (With Discount)
+
 ```html
 <div class="product-card">
-    <div class="product-image-container">
-        <img src="/images/pastry.jpg" alt="Pastry" class="product-image">
-        <span class="discount-badge">-25%</span>
-        <button class="product-like-btn">♡</button>
+  <div class="product-image-container">
+    <img src="/images/pastry.jpg" alt="Pastry" class="product-image" />
+    <span class="discount-badge">-25%</span>
+    <button class="product-like-btn">♡</button>
+  </div>
+  <div class="product-info">
+    <div class="product-category">Breakfast</div>
+    <h3 class="product-name">Fresh Croissant Selection</h3>
+    <div class="product-rating">
+      <span class="rating-stars">★★★★★</span>
+      <span class="rating-count">(156)</span>
     </div>
-    <div class="product-info">
-        <div class="product-category">Breakfast</div>
-        <h3 class="product-name">Fresh Croissant Selection</h3>
-        <div class="product-rating">
-            <span class="rating-stars">★★★★★</span>
-            <span class="rating-count">(156)</span>
-        </div>
-        <div class="product-price-section">
-            <span class="product-price">$7.99</span>
-            <span class="product-original-price">$10.99</span>
-            <span class="product-savings">Save $3</span>
-        </div>
-        <button class="add-to-cart-btn">🛒 Add to Cart</button>
+    <div class="product-price-section">
+      <span class="product-price">$7.99</span>
+      <span class="product-original-price">$10.99</span>
+      <span class="product-savings">Save $3</span>
     </div>
+    <button class="add-to-cart-btn">🛒 Add to Cart</button>
+  </div>
 </div>
 ```
 
 ### Example 3: Featured Product Card
+
 ```html
 <div class="featured-product-card">
-    <div class="featured-image-container">
-        <img src="/images/featured-dish.jpg" alt="Featured Dish" class="featured-image">
+  <div class="featured-image-container">
+    <img
+      src="/images/featured-dish.jpg"
+      alt="Featured Dish"
+      class="featured-image"
+    />
+  </div>
+  <div class="featured-product-info">
+    <span class="featured-label">🏆 Chef's Special</span>
+    <h2 class="featured-name">Gourmet Signature Platter</h2>
+    <p class="featured-description">
+      Premium quality dish with authentic recipes.
+    </p>
+    <div class="featured-specs">
+      <div class="spec-item">
+        <span class="spec-icon">⏱️</span>
+        <span>Ready in 25 mins</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-icon">👥</span>
+        <span>Serves 2-3</span>
+      </div>
     </div>
-    <div class="featured-product-info">
-        <span class="featured-label">🏆 Chef's Special</span>
-        <h2 class="featured-name">Gourmet Signature Platter</h2>
-        <p class="featured-description">Premium quality dish with authentic recipes.</p>
-        <div class="featured-specs">
-            <div class="spec-item">
-                <span class="spec-icon">⏱️</span>
-                <span>Ready in 25 mins</span>
-            </div>
-            <div class="spec-item">
-                <span class="spec-icon">👥</span>
-                <span>Serves 2-3</span>
-            </div>
-        </div>
-        <div class="featured-price-section">
-            <span class="featured-price">$34.99</span>
-            <span class="featured-original-price">$44.99</span>
-        </div>
-        <button class="featured-cta-button">
-            🛒 Order Now <span>→</span>
-        </button>
+    <div class="featured-price-section">
+      <span class="featured-price">$34.99</span>
+      <span class="featured-original-price">$44.99</span>
     </div>
+    <button class="featured-cta-button">🛒 Order Now <span>→</span></button>
+  </div>
 </div>
 ```
 
 ### Example 4: Category Card
+
 ```html
 <div class="category-card">
-    <div class="category-image-wrapper">
-        <img src="/images/breakfast-category.jpg" alt="Breakfast" class="category-image">
-        <div class="category-overlay"></div>
-        <div class="category-content">
-            <div class="category-count">24 items</div>
-            <h3 class="category-name">🌅 Breakfast
-                <span class="category-arrow">→</span>
-            </h3>
-        </div>
+  <div class="category-image-wrapper">
+    <img
+      src="/images/breakfast-category.jpg"
+      alt="Breakfast"
+      class="category-image"
+    />
+    <div class="category-overlay"></div>
+    <div class="category-content">
+      <div class="category-count">24 items</div>
+      <h3 class="category-name">
+        🌅 Breakfast
+        <span class="category-arrow">→</span>
+      </h3>
     </div>
+  </div>
 </div>
 ```
 
 ### Example 5: Testimonial Card
+
 ```html
 <div class="testimonial-card">
-    <span class="testimonial-quote">"</span>
-    <p class="testimonial-text">Amazing food quality and excellent service!</p>
-    <div class="testimonial-author">
-        <img src="/images/avatar.jpg" alt="User" class="testimonial-avatar">
-        <div class="testimonial-author-info">
-            <div class="testimonial-author-name">John Doe</div>
-            <div class="testimonial-author-role">Happy Customer</div>
-            <div class="testimonial-rating">★★★★★</div>
-        </div>
+  <span class="testimonial-quote">"</span>
+  <p class="testimonial-text">Amazing food quality and excellent service!</p>
+  <div class="testimonial-author">
+    <img src="/images/avatar.jpg" alt="User" class="testimonial-avatar" />
+    <div class="testimonial-author-info">
+      <div class="testimonial-author-name">John Doe</div>
+      <div class="testimonial-author-role">Happy Customer</div>
+      <div class="testimonial-rating">★★★★★</div>
     </div>
+  </div>
 </div>
 ```
 
 ### Example 6: Deal Card
+
 ```html
 <div class="deal-card">
-    <div class="deal-content">
-        <span class="deal-label">🔥 Flash Sale</span>
-        <h3 class="deal-title">Weekend Special</h3>
-        <p class="deal-description">50% off all breakfast items!</p>
-        <div class="deal-discount">
-            <span class="discount-percentage">50%</span>
-            <span class="discount-text">OFF</span>
-        </div>
-        <button class="deal-cta">Shop Now</button>
+  <div class="deal-content">
+    <span class="deal-label">🔥 Flash Sale</span>
+    <h3 class="deal-title">Weekend Special</h3>
+    <p class="deal-description">50% off all breakfast items!</p>
+    <div class="deal-discount">
+      <span class="discount-percentage">50%</span>
+      <span class="discount-text">OFF</span>
     </div>
+    <button class="deal-cta">Shop Now</button>
+  </div>
 </div>
 ```
 
@@ -259,18 +295,22 @@ Add the card CSS link to your `includes/header.php`:
 ## 🎯 Customization
 
 ### Change Primary Colors
+
 Edit `assets/css/global.css`:
+
 ```css
 :root {
-  --primary: #ff6b35;           /* Main brand color */
-  --primary-dark: #e55a28;      /* Darker shade */
-  --primary-light: #ffb800;     /* Lighter shade */
-  --secondary: #004e89;         /* Secondary color */
+  --primary: #ff6b35; /* Main brand color */
+  --primary-dark: #e55a28; /* Darker shade */
+  --primary-light: #ffb800; /* Lighter shade */
+  --secondary: #004e89; /* Secondary color */
 }
 ```
 
 ### Adjust Card Size
+
 Add custom CSS:
+
 ```css
 /* Make cards larger */
 .product-card {
@@ -284,28 +324,31 @@ Add custom CSS:
 ```
 
 ### Modify Hover Effects
+
 ```css
 .product-card:hover {
-  transform: translateY(-15px) scale(1.05);  /* Larger lift */
-  box-shadow: 0 30px 60px rgba(255, 107, 53, 0.25);  /* Bigger shadow */
+  transform: translateY(-15px) scale(1.05); /* Larger lift */
+  box-shadow: 0 30px 60px rgba(255, 107, 53, 0.25); /* Bigger shadow */
 }
 ```
 
 ### Change Border Radius
+
 ```css
 .product-card {
-  border-radius: 20px;  /* More rounded */
+  border-radius: 20px; /* More rounded */
   /* or */
-  border-radius: 4px;   /* Less rounded */
+  border-radius: 4px; /* Less rounded */
 }
 ```
 
 ### Custom Animation Speed
+
 ```css
 .product-image {
-  transition: transform 0.6s ease-out;  /* Slower */
+  transition: transform 0.6s ease-out; /* Slower */
   /* or */
-  transition: transform 0.2s ease-out;  /* Faster */
+  transition: transform 0.2s ease-out; /* Faster */
 }
 ```
 
@@ -314,6 +357,7 @@ Add custom CSS:
 ## ✨ Features
 
 ### Design Features:
+
 - ✅ **Gradient Backgrounds** - Professional gradients on all cards
 - ✅ **Smooth Animations** - Cubic-bezier transitions for smooth motion
 - ✅ **Hover Effects** - Interactive visual feedback
@@ -327,6 +371,7 @@ Add custom CSS:
 - ✅ **Performance** - Optimized CSS with minimal overhead
 
 ### Interactive Features:
+
 - 🎯 Like/Wishlist buttons with toggle state
 - 🛒 Add to cart buttons with feedback
 - 📊 Price display with original and savings
@@ -343,17 +388,20 @@ Add custom CSS:
 All cards are fully responsive:
 
 ### Mobile (< 576px)
+
 - Single column layout
 - Smaller font sizes
 - Reduced padding
 - Touch-optimized buttons
 
 ### Tablet (576px - 1024px)
+
 - 2-3 column grids
 - Balanced spacing
 - Readable typography
 
 ### Desktop (> 1024px)
+
 - 3-4 column grids
 - Full hover effects
 - Enhanced spacing
@@ -369,6 +417,7 @@ All cards are fully responsive:
 - ✅ Mobile browsers (iOS Safari, Chrome Mobile)
 
 **CSS Features Used:**
+
 - CSS Grid
 - Flexbox
 - CSS Gradients
@@ -408,6 +457,7 @@ All cards are fully responsive:
 ## 📞 Support
 
 For issues or questions, refer to:
+
 1. Check the `card-showcase.html` for live examples
 2. Review the CSS comments in `cards.css`
 3. Ensure all CSS variables are defined in `global.css`

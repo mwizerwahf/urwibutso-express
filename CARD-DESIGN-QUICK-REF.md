@@ -5,9 +5,10 @@
 ### 📌 Setup (Copy-Paste Ready)
 
 **Step 1: Add to includes/header.php**
+
 ```html
-<link rel="stylesheet" href="/urwibutso_exx/assets/css/cards.css">
-<link rel="stylesheet" href="/urwibutso_exx/assets/css/card-variations.css">
+<link rel="stylesheet" href="/urwibutso_exx/assets/css/cards.css" />
+<link rel="stylesheet" href="/urwibutso_exx/assets/css/card-variations.css" />
 ```
 
 ---
@@ -15,10 +16,11 @@
 ## 🎨 Card Types & Quick Markup
 
 ### 1. PRODUCT CARD
+
 ```html
 <div class="product-card">
   <div class="product-image-container">
-    <img src="product.jpg" alt="Product" class="product-image">
+    <img src="product.jpg" alt="Product" class="product-image" />
     <span class="discount-badge">-20%</span>
     <button class="product-like-btn">♡</button>
   </div>
@@ -38,22 +40,26 @@
   </div>
 </div>
 ```
+
 **Use for:** Product listings, search results
 
 ---
 
 ### 2. FEATURED PRODUCT CARD
+
 ```html
 <div class="featured-product-card">
   <div class="featured-image-container">
-    <img src="featured.jpg" alt="Featured" class="featured-image">
+    <img src="featured.jpg" alt="Featured" class="featured-image" />
   </div>
   <div class="featured-product-info">
     <span class="featured-label">🏆 Special</span>
     <h2 class="featured-name">Product Name</h2>
     <p class="featured-description">Description...</p>
     <div class="featured-specs">
-      <div class="spec-item"><span class="spec-icon">⏱️</span> Ready in 25 mins</div>
+      <div class="spec-item">
+        <span class="spec-icon">⏱️</span> Ready in 25 mins
+      </div>
     </div>
     <div class="featured-price-section">
       <span class="featured-price">$34.99</span>
@@ -63,15 +69,17 @@
   </div>
 </div>
 ```
+
 **Use for:** Homepage hero, featured sections
 
 ---
 
 ### 3. CATEGORY CARD
+
 ```html
 <div class="category-card">
   <div class="category-image-wrapper">
-    <img src="category.jpg" alt="Category" class="category-image">
+    <img src="category.jpg" alt="Category" class="category-image" />
     <div class="category-overlay"></div>
     <div class="category-content">
       <div class="category-count">24 items</div>
@@ -80,17 +88,19 @@
   </div>
 </div>
 ```
+
 **Use for:** Category browsing, navigation
 
 ---
 
 ### 4. TESTIMONIAL CARD
+
 ```html
 <div class="testimonial-card">
   <span class="testimonial-quote">"</span>
   <p class="testimonial-text">Great product and service!</p>
   <div class="testimonial-author">
-    <img src="avatar.jpg" alt="User" class="testimonial-avatar">
+    <img src="avatar.jpg" alt="User" class="testimonial-avatar" />
     <div class="testimonial-author-info">
       <div class="testimonial-author-name">John Doe</div>
       <div class="testimonial-author-role">Customer</div>
@@ -99,11 +109,13 @@
   </div>
 </div>
 ```
+
 **Use for:** Reviews, testimonials, social proof
 
 ---
 
 ### 5. DEAL CARD
+
 ```html
 <div class="deal-card">
   <div class="deal-content">
@@ -118,6 +130,7 @@
   </div>
 </div>
 ```
+
 **Use for:** Promotions, flash sales, special offers
 
 ---
@@ -160,6 +173,7 @@ Apply to container to change all cards inside:
 ## 🎯 CSS Classes Reference
 
 ### Product Card Classes
+
 - `.product-card` - Main card container
 - `.product-image-container` - Image wrapper
 - `.product-image` - Image element
@@ -176,6 +190,7 @@ Apply to container to change all cards inside:
 - `.add-to-cart-btn` - Cart button
 
 ### Featured Card Classes
+
 - `.featured-product-card` - Main container
 - `.featured-image-container` - Image wrapper
 - `.featured-image` - Image
@@ -188,6 +203,7 @@ Apply to container to change all cards inside:
 - `.featured-cta-button` - CTA button
 
 ### Other Card Classes
+
 - `.category-card` - Category container
 - `.testimonial-card` - Review container
 - `.deal-card` - Deal/promo container
@@ -197,31 +213,35 @@ Apply to container to change all cards inside:
 ## 🔧 Quick Customizations
 
 ### Change Primary Color
+
 ```css
 /* In global.css */
 :root {
-  --primary: #ff6b35;  /* Change this */
+  --primary: #ff6b35; /* Change this */
 }
 ```
 
 ### Adjust Hover Effect
+
 ```css
 .product-card:hover {
-  transform: translateY(-12px) scale(1.02);  /* Stronger effect */
+  transform: translateY(-12px) scale(1.02); /* Stronger effect */
 }
 ```
 
 ### Change Border Radius
+
 ```css
 .product-card {
-  border-radius: 20px;  /* More rounded (was 16px) */
+  border-radius: 20px; /* More rounded (was 16px) */
 }
 ```
 
 ### Speed Up Animations
+
 ```css
 .product-image {
-  transition: transform 0.2s ease-out;  /* Faster (was 0.4s) */
+  transition: transform 0.2s ease-out; /* Faster (was 0.4s) */
 }
 ```
 
@@ -230,6 +250,7 @@ Apply to container to change all cards inside:
 ## 📱 Responsive Grid Sizes
 
 Default CSS handles all breakpoints:
+
 - **Mobile:** Single column (auto)
 - **Tablet:** 2-3 columns (576px+)
 - **Desktop:** 3-4 columns (1024px+)
@@ -270,20 +291,22 @@ Default CSS handles all breakpoints:
 
 ```javascript
 // Like Button
-document.querySelectorAll('.product-like-btn').forEach(btn => {
-  btn.addEventListener('click', function(e) {
+document.querySelectorAll(".product-like-btn").forEach((btn) => {
+  btn.addEventListener("click", function (e) {
     e.stopPropagation();
-    this.classList.toggle('liked');
-    this.textContent = this.classList.contains('liked') ? '❤️' : '♡';
+    this.classList.toggle("liked");
+    this.textContent = this.classList.contains("liked") ? "❤️" : "♡";
   });
 });
 
 // Add to Cart
-document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-  btn.addEventListener('click', function() {
+document.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
+  btn.addEventListener("click", function () {
     const originalText = this.innerHTML;
-    this.innerHTML = '✓ Added!';
-    setTimeout(() => { this.innerHTML = originalText; }, 2000);
+    this.innerHTML = "✓ Added!";
+    setTimeout(() => {
+      this.innerHTML = originalText;
+    }, 2000);
   });
 });
 ```
@@ -355,35 +378,39 @@ Status:
 
 ## 📊 Card Specifications
 
-| Property | Value |
-|----------|-------|
-| Border Radius | 16px (default) |
-| Shadow | 0 4px 20px rgba(0,0,0,0.08) |
-| Hover Lift | -12px translateY |
-| Hover Scale | 1.02 |
-| Transition | 250ms ease-in-out |
-| Max Width | 200px (product) |
-| Min Touch Target | 44px (buttons) |
+| Property         | Value                       |
+| ---------------- | --------------------------- |
+| Border Radius    | 16px (default)              |
+| Shadow           | 0 4px 20px rgba(0,0,0,0.08) |
+| Hover Lift       | -12px translateY            |
+| Hover Scale      | 1.02                        |
+| Transition       | 250ms ease-in-out           |
+| Max Width        | 200px (product)             |
+| Min Touch Target | 44px (buttons)              |
 
 ---
 
 ## 🚀 Pro Tips
 
 1. **Use variations for visual hierarchy**
+
    - `card-variant-luxury` for featured items
    - `card-variant-modern` for regular items
 
 2. **Mix card types**
+
    - Featured cards on top
    - Regular product cards below
    - Testimonials at bottom
 
 3. **Image optimization**
+
    - Use WebP format
    - Optimize file size (< 100KB)
    - Use appropriate dimensions
 
 4. **Performance**
+
    - Lazy load images
    - Minify CSS/JS
    - Use CDN for assets

@@ -32,29 +32,28 @@ $product = [
 
 <div class="product-card">
     <div class="product-image-container">
-        <img src="<?php echo htmlspecialchars($product['image']); ?>" 
-             alt="<?php echo htmlspecialchars($product['name']); ?>" 
-             class="product-image">
-        
+        <img src="<?php echo htmlspecialchars($product['image']); ?>"
+            alt="<?php echo htmlspecialchars($product['name']); ?>" class="product-image">
+
         <?php if ($product['discount'] > 0): ?>
             <span class="discount-badge">-<?php echo $product['discount']; ?>%</span>
         <?php endif; ?>
-        
+
         <button class="product-like-btn" data-product-id="<?php echo $product['id']; ?>">♡</button>
     </div>
-    
+
     <div class="product-info">
         <div class="product-category"><?php echo htmlspecialchars($product['category']); ?></div>
-        
+
         <h3 class="product-name">
             <a href="/urwibutso_exx/products.php?id=<?php echo $product['id']; ?>">
                 <?php echo htmlspecialchars($product['name']); ?>
             </a>
         </h3>
-        
+
         <div class="product-rating">
             <span class="rating-stars">
-                <?php 
+                <?php
                 // Display star rating
                 $stars = round($product['rating']);
                 echo str_repeat('★', $stars) . str_repeat('☆', 5 - $stars);
@@ -62,12 +61,12 @@ $product = [
             </span>
             <span class="rating-count">(<?php echo $product['rating_count']; ?>)</span>
         </div>
-        
+
         <div class="product-price-section">
             <span class="product-price">
                 $<?php echo number_format($product['price'], 2); ?>
             </span>
-            
+
             <?php if ($product['original_price'] > $product['price']): ?>
                 <span class="product-original-price">
                     $<?php echo number_format($product['original_price'], 2); ?>
@@ -77,7 +76,7 @@ $product = [
                 </span>
             <?php endif; ?>
         </div>
-        
+
         <button class="add-to-cart-btn" data-product-id="<?php echo $product['id']; ?>">
             🛒 Add to Cart
         </button>
@@ -122,32 +121,31 @@ $products = [
     <?php foreach ($products as $product): ?>
         <div class="product-card">
             <div class="product-image-container">
-                <img src="<?php echo htmlspecialchars($product['image']); ?>" 
-                     alt="<?php echo htmlspecialchars($product['name']); ?>" 
-                     class="product-image">
-                
+                <img src="<?php echo htmlspecialchars($product['image']); ?>"
+                    alt="<?php echo htmlspecialchars($product['name']); ?>" class="product-image">
+
                 <?php if (isset($product['discount']) && $product['discount'] > 0): ?>
                     <span class="discount-badge">-<?php echo $product['discount']; ?>%</span>
                 <?php endif; ?>
-                
+
                 <button class="product-like-btn" data-product-id="<?php echo $product['id']; ?>">♡</button>
             </div>
-            
+
             <div class="product-info">
                 <div class="product-category">
                     <?php echo htmlspecialchars($product['category']); ?>
                 </div>
-                
+
                 <h3 class="product-name">
                     <a href="/urwibutso_exx/products.php?id=<?php echo $product['id']; ?>">
                         <?php echo htmlspecialchars($product['name']); ?>
                     </a>
                 </h3>
-                
+
                 <?php if (isset($product['rating'])): ?>
                     <div class="product-rating">
                         <span class="rating-stars">
-                            <?php 
+                            <?php
                             $stars = round($product['rating']);
                             echo str_repeat('★', $stars) . str_repeat('☆', 5 - $stars);
                             ?>
@@ -155,12 +153,12 @@ $products = [
                         <span class="rating-count">(<?php echo $product['rating_count']; ?>)</span>
                     </div>
                 <?php endif; ?>
-                
+
                 <div class="product-price-section">
                     <span class="product-price">
                         $<?php echo number_format($product['price'], 2); ?>
                     </span>
-                    
+
                     <?php if (isset($product['original_price']) && $product['original_price'] > $product['price']): ?>
                         <span class="product-original-price">
                             $<?php echo number_format($product['original_price'], 2); ?>
@@ -170,7 +168,7 @@ $products = [
                         </span>
                     <?php endif; ?>
                 </div>
-                
+
                 <button class="add-to-cart-btn" data-product-id="<?php echo $product['id']; ?>">
                     🛒 Add to Cart
                 </button>
@@ -202,18 +200,17 @@ $featured = [
 
 <div class="featured-product-card">
     <div class="featured-image-container">
-        <img src="<?php echo htmlspecialchars($featured['image']); ?>" 
-             alt="<?php echo htmlspecialchars($featured['name']); ?>" 
-             class="featured-image">
+        <img src="<?php echo htmlspecialchars($featured['image']); ?>"
+            alt="<?php echo htmlspecialchars($featured['name']); ?>" class="featured-image">
     </div>
-    
+
     <div class="featured-product-info">
         <span class="featured-label"><?php echo $featured['label']; ?></span>
-        
+
         <h2 class="featured-name"><?php echo htmlspecialchars($featured['name']); ?></h2>
-        
+
         <p class="featured-description"><?php echo htmlspecialchars($featured['description']); ?></p>
-        
+
         <div class="featured-specs">
             <?php foreach ($featured['specs'] as $spec): ?>
                 <div class="spec-item">
@@ -222,7 +219,7 @@ $featured = [
                 </div>
             <?php endforeach; ?>
         </div>
-        
+
         <div class="featured-price-section">
             <div>
                 <span class="featured-price">
@@ -233,7 +230,7 @@ $featured = [
                 </span>
             </div>
         </div>
-        
+
         <button class="featured-cta-button">
             🛒 Order Now
             <span>→</span>
@@ -259,14 +256,13 @@ $categories = [
     <?php foreach ($categories as $category): ?>
         <div class="category-card">
             <div class="category-image-wrapper">
-                <img src="<?php echo htmlspecialchars($category['image']); ?>" 
-                     alt="<?php echo htmlspecialchars($category['name']); ?>" 
-                     class="category-image">
+                <img src="<?php echo htmlspecialchars($category['image']); ?>"
+                    alt="<?php echo htmlspecialchars($category['name']); ?>" class="category-image">
                 <div class="category-overlay"></div>
                 <div class="category-content">
                     <div class="category-count"><?php echo $category['count']; ?> items</div>
                     <h3 class="category-name">
-                        <?php echo $category['icon']; ?> <?php echo htmlspecialchars($category['name']); ?>
+                        <?php echo $category['icon']; ?>     <?php echo htmlspecialchars($category['name']); ?>
                         <span class="category-arrow">→</span>
                     </h3>
                 </div>
@@ -304,11 +300,10 @@ $testimonials = [
         <div class="testimonial-card">
             <span class="testimonial-quote">"</span>
             <p class="testimonial-text"><?php echo htmlspecialchars($testimonial['text']); ?></p>
-            
+
             <div class="testimonial-author">
-                <img src="<?php echo htmlspecialchars($testimonial['avatar']); ?>" 
-                     alt="<?php echo htmlspecialchars($testimonial['author']); ?>" 
-                     class="testimonial-avatar">
+                <img src="<?php echo htmlspecialchars($testimonial['avatar']); ?>"
+                    alt="<?php echo htmlspecialchars($testimonial['author']); ?>" class="testimonial-avatar">
                 <div class="testimonial-author-info">
                     <div class="testimonial-author-name">
                         <?php echo htmlspecialchars($testimonial['author']); ?>
@@ -356,14 +351,14 @@ $deals = [
                 <span class="deal-label"><?php echo $deal['label']; ?></span>
                 <h3 class="deal-title"><?php echo htmlspecialchars($deal['title']); ?></h3>
                 <p class="deal-description"><?php echo htmlspecialchars($deal['description']); ?></p>
-                
+
                 <?php if (isset($deal['discount'])): ?>
                     <div class="deal-discount">
                         <span class="discount-percentage"><?php echo $deal['discount']; ?>%</span>
                         <span class="discount-text">OFF</span>
                     </div>
                 <?php endif; ?>
-                
+
                 <?php if (isset($deal['countdown'])): ?>
                     <div class="deal-countdown">
                         <div class="countdown-item">
@@ -386,7 +381,7 @@ $deals = [
                         </div>
                     </div>
                 <?php endif; ?>
-                
+
                 <button class="deal-cta"><?php echo htmlspecialchars($deal['cta']); ?></button>
             </div>
         </div>
@@ -399,92 +394,92 @@ $deals = [
      =========================== -->
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // Like/Wishlist button functionality
-    document.querySelectorAll('.product-like-btn').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            this.classList.toggle('liked');
-            this.textContent = this.classList.contains('liked') ? '❤️' : '♡';
-            
-            // Optional: Send to backend
-            const productId = this.dataset.productId;
-            if (this.classList.contains('liked')) {
-                // Add to wishlist
-                console.log('Added to wishlist:', productId);
-            } else {
-                // Remove from wishlist
-                console.log('Removed from wishlist:', productId);
-            }
+    document.addEventListener('DOMContentLoaded', function () {
+
+        // Like/Wishlist button functionality
+        document.querySelectorAll('.product-like-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.classList.toggle('liked');
+                this.textContent = this.classList.contains('liked') ? '❤️' : '♡';
+
+                // Optional: Send to backend
+                const productId = this.dataset.productId;
+                if (this.classList.contains('liked')) {
+                    // Add to wishlist
+                    console.log('Added to wishlist:', productId);
+                } else {
+                    // Remove from wishlist
+                    console.log('Removed from wishlist:', productId);
+                }
+            });
+        });
+
+        // Add to cart button feedback
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                const productId = this.dataset.productId;
+                const originalText = this.innerHTML;
+
+                this.innerHTML = '✓ Added!';
+                this.disabled = true;
+
+                // Optional: Send to backend
+                console.log('Added to cart:', productId);
+
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                }, 2000);
+            });
+        });
+
+        // Deal CTA button feedback
+        document.querySelectorAll('.deal-cta').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const originalText = this.textContent;
+                this.textContent = '✓ Success!';
+                this.disabled = true;
+
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.disabled = false;
+                }, 2000);
+            });
+        });
+
+        // Featured CTA button feedback
+        document.querySelectorAll('.featured-cta-button').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const originalHTML = this.innerHTML;
+                this.innerHTML = '✓ Added to Cart!';
+                this.disabled = true;
+
+                setTimeout(() => {
+                    this.innerHTML = originalHTML;
+                    this.disabled = false;
+                }, 2000);
+            });
+        });
+
+        // Category card navigation
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function () {
+                const categoryName = this.querySelector('.category-name').textContent.trim();
+                console.log('Navigate to category:', categoryName);
+                // window.location.href = '/products.php?category=' + categoryName;
+            });
+        });
+
+        // Testimonial card hover effect (optional)
+        document.querySelectorAll('.testimonial-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.cursor = 'pointer';
+            });
         });
     });
-    
-    // Add to cart button feedback
-    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            const productId = this.dataset.productId;
-            const originalText = this.innerHTML;
-            
-            this.innerHTML = '✓ Added!';
-            this.disabled = true;
-            
-            // Optional: Send to backend
-            console.log('Added to cart:', productId);
-            
-            setTimeout(() => {
-                this.innerHTML = originalText;
-                this.disabled = false;
-            }, 2000);
-        });
-    });
-    
-    // Deal CTA button feedback
-    document.querySelectorAll('.deal-cta').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const originalText = this.textContent;
-            this.textContent = '✓ Success!';
-            this.disabled = true;
-            
-            setTimeout(() => {
-                this.textContent = originalText;
-                this.disabled = false;
-            }, 2000);
-        });
-    });
-    
-    // Featured CTA button feedback
-    document.querySelectorAll('.featured-cta-button').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const originalHTML = this.innerHTML;
-            this.innerHTML = '✓ Added to Cart!';
-            this.disabled = true;
-            
-            setTimeout(() => {
-                this.innerHTML = originalHTML;
-                this.disabled = false;
-            }, 2000);
-        });
-    });
-    
-    // Category card navigation
-    document.querySelectorAll('.category-card').forEach(card => {
-        card.addEventListener('click', function() {
-            const categoryName = this.querySelector('.category-name').textContent.trim();
-            console.log('Navigate to category:', categoryName);
-            // window.location.href = '/products.php?category=' + categoryName;
-        });
-    });
-    
-    // Testimonial card hover effect (optional)
-    document.querySelectorAll('.testimonial-card').forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.style.cursor = 'pointer';
-        });
-    });
-});
 </script>
 
 <!-- ===========================

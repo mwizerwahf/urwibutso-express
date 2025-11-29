@@ -13,7 +13,8 @@
   border-radius: 8px;
   box-shadow: none;
   border: 1px solid var(--gray-light);
-  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  transition: border-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .card-variant-minimal .product-card:hover {
@@ -41,7 +42,11 @@
    =========================== */
 
 .card-variant-bold .product-card {
-  background: linear-gradient(135deg, var(--white) 0%, rgba(255, 184, 0, 0.05) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--white) 0%,
+    rgba(255, 184, 0, 0.05) 100%
+  );
   border-radius: 20px;
   box-shadow: 0 8px 30px rgba(255, 107, 53, 0.2);
   border: 3px solid transparent;
@@ -133,14 +138,14 @@
 }
 
 .card-variant-luxury .product-name {
-  font-family: 'Georgia', serif;
+  font-family: "Georgia", serif;
   font-size: var(--font-size-sm);
   font-weight: 600;
   letter-spacing: 0.3px;
 }
 
 .card-variant-luxury .product-price {
-  font-family: 'Georgia', serif;
+  font-family: "Georgia", serif;
   font-size: var(--font-size-lg);
   font-weight: 700;
 }
@@ -154,7 +159,11 @@
 }
 
 .card-variant-luxury .discount-badge {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-dark) 100%
+  );
   border: 2px solid var(--white);
   box-shadow: 0 4px 16px rgba(255, 107, 53, 0.3);
   font-size: var(--font-size-xs);
@@ -219,7 +228,11 @@
    =========================== */
 
 .card-variant-playful .product-card {
-  background: linear-gradient(135deg, var(--white) 0%, rgba(255, 184, 0, 0.1) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--white) 0%,
+    rgba(255, 184, 0, 0.1) 100%
+  );
   border-radius: 32px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   border: none;
@@ -232,7 +245,11 @@
 
 .card-variant-playful .product-image-container {
   border-radius: 28px;
-  background: linear-gradient(135deg, rgba(255, 184, 0, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 184, 0, 0.1) 0%,
+    rgba(255, 107, 53, 0.05) 100%
+  );
 }
 
 .card-variant-playful .product-image {
@@ -250,7 +267,11 @@
 .card-variant-playful .add-to-cart-btn {
   border-radius: 20px;
   font-weight: 700;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-dark) 100%
+  );
 }
 
 .card-variant-playful .product-like-btn {
@@ -268,9 +289,7 @@
 .card-variant-shadow .product-card {
   background: var(--white);
   border-radius: 16px;
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.04),
-    0 4px 8px rgba(0, 0, 0, 0.06),
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.06),
     0 8px 16px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.6);
   position: relative;
@@ -281,14 +300,16 @@
   position: absolute;
   inset: 0;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, transparent 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    transparent 100%
+  );
   pointer-events: none;
 }
 
 .card-variant-shadow .product-card:hover {
-  box-shadow:
-    0 4px 8px rgba(0, 0, 0, 0.08),
-    0 8px 16px rgba(0, 0, 0, 0.12),
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.12),
     0 16px 32px rgba(255, 107, 53, 0.2);
   transform: translateY(-10px);
 }
@@ -342,7 +363,11 @@
   inset: 0;
   border-radius: 16px;
   padding: 3px;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-light) 100%
+  );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;

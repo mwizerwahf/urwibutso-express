@@ -33,7 +33,12 @@ function initializeQuantityControls() {
         // Quantity increase/decrease
         if (e.target.classList.contains('qty-btn')) {
             const direction = e.target.dataset.action;
-            const input = e.target.parentElement.querySelector('.quantity-input');
+            const input = e.target.parentElement.querySelector('.quantity-input') || 
+                          e.target.parentElement.querySelector('.qty-input');
+            
+            // Skip if input not found (e.g., cart.php uses different selectors)
+            if (!input) return;
+            
             let value = parseInt(input.value) || 1;
             
             if (direction === 'increase') {

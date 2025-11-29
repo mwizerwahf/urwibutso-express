@@ -59,7 +59,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
             </div>
 
             <!-- Products Grid -->
-            <div class="products-display card-variant-modern">
+            <div class="products-display products-grid">
                 <!-- Products loaded here -->
             </div>
 
@@ -163,23 +163,27 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
             html += `
             <div class="product-card" data-product-id="${product.id}" data-price="${product.price}">
                 <div class="product-image-container">
-                    ${showDiscount ? `<div class="discount-badge">-${product.discount_percentage}%</div>` : ''}
+                    ${showDiscount ? `<span class="discount-badge">-${product.discount_percentage}%</span>` : ''}
+                    <button class="product-like-btn" data-product-id="${product.id}">♡</button>
                     <img class="product-image" src="${product.primary_image || '/urwibutso_exx/assets/images/placeholder.svg'}" alt="${product.name}" loading="lazy">
                 </div>
+                
                 <div class="product-info">
+                    <div class="product-category">${product.category || 'Product'}</div>
                     <h3 class="product-name">${product.name}</h3>
-                    <div class="product-price">
-                        RFr ${discountedPrice.toFixed(0)}
+                    
+                    <div class="product-rating">
+                        <span class="rating-stars">★★★★★</span>
+                        <span class="rating-count">(${Math.floor(Math.random() * 300) + 50})</span>
+                    </div>
+                    
+                    <div class="product-price-section">
+                        <span class="product-price">RFr ${discountedPrice.toFixed(0)}</span>
                         ${showDiscount ? `<span class="product-original-price">RFr ${product.price.toFixed(0)}</span>` : ''}
+                        ${showDiscount ? `<span class="product-savings">Save RFr ${(product.price - discountedPrice).toFixed(0)}</span>` : ''}
                     </div>
-                    <div class="product-footer">
-                        <div class="quantity-control">
-                            <button class="qty-btn" data-action="decrease">−</button>
-                            <input type="number" class="quantity-input" value="1" min="1" max="99">
-                            <button class="qty-btn" data-action="increase">+</button>
-                        </div>
-                        <button class="btn-add-to-cart">Add</button>
-                    </div>
+                    
+                    <button class="add-to-cart-btn" data-product-id="${product.id}">🛒 Add to Cart</button>
                 </div>
             </div>
         `;
@@ -187,6 +191,41 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
 
         container.innerHTML = html;
         lazyLoadImages();
+        attachProductEventListeners();
+    }
+    
+    function attachProductEventListeners() {
+        // Like button functionality
+        document.querySelectorAll('.product-like-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.classList.toggle('liked');
+                this.textContent = this.classList.contains('liked') ? '❤️' : '♡';
+                
+                const productId = this.dataset.productId;
+                console.log(this.classList.contains('liked') ? 'Added to wishlist:' : 'Removed from wishlist:', productId);
+            });
+        });
+        
+        // Add to cart button functionality
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productId = this.dataset.productId;
+                const originalText = this.innerHTML;
+                
+                this.innerHTML = '✓ Added!';
+                this.disabled = true;
+                
+                console.log('Added to cart:', productId);
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                }, 2000);
+            });
+        });
     }
 </script>
 

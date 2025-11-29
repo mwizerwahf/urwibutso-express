@@ -18,9 +18,10 @@
   flex-direction: column;
   flex-shrink: 0;
   width: 100%;
-  max-width: 200px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   position: relative;
+  min-height: 0;
+  max-height: 100%;
 }
 
 .product-card:hover {
@@ -182,8 +183,8 @@
 /* Price Section */
 .product-price-section {
   display: flex;
-  align-items: baseline;
-  gap: var(--spacing-sm);
+  flex-direction: column;
+  gap: var(--spacing-xs);
   margin-top: auto;
   padding-top: var(--spacing-sm);
   border-top: 1px solid rgba(0, 0, 0, 0.05);
@@ -213,7 +214,11 @@
   width: 100%;
   padding: var(--spacing-md);
   margin-top: var(--spacing-md);
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-dark) 100%
+  );
   color: var(--white);
   border: none;
   border-radius: var(--radius-md);
@@ -316,7 +321,11 @@
 
 .featured-label {
   display: inline-block;
-  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-light) 0%,
+    var(--primary) 100%
+  );
   color: var(--white);
   padding: 6px 16px;
   border-radius: var(--radius-full);
@@ -381,7 +390,11 @@
 .featured-cta-button {
   width: 100%;
   padding: var(--spacing-lg);
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-dark) 100%
+  );
   color: var(--white);
   border: none;
   border-radius: var(--radius-lg);
@@ -587,7 +600,11 @@
    =========================== */
 
 .deal-card {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-dark) 100%
+  );
   border-radius: var(--radius-xl);
   padding: var(--spacing-xl);
   color: var(--white);
@@ -815,7 +832,8 @@
 }
 
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -824,7 +842,8 @@
 }
 
 @keyframes glow {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 4px 20px rgba(255, 107, 53, 0.2);
   }
   50% {

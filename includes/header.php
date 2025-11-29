@@ -18,6 +18,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <link rel="stylesheet" href="/urwibutso_exx/assets/css/global.css">
     <link rel="stylesheet" href="/urwibutso_exx/assets/css/header.css">
     <link rel="stylesheet" href="/urwibutso_exx/assets/css/navigation.css">
+    <link rel="stylesheet" href="/urwibutso_exx/assets/css/ui-improvements.css">
 </head>
 
 <body>

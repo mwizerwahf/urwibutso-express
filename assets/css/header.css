@@ -303,7 +303,7 @@
 }
 
 .hidden-desktop {
-  display: none !important;
+  display: flex !important;
 }
 
 @media (min-width: 768px) {

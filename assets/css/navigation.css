@@ -3,7 +3,7 @@
    =========================== */
 
 .mobile-nav {
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 0;
   background-color: var(--light);
@@ -16,6 +16,7 @@
 
 .mobile-nav.active {
   max-height: 500px;
+  overflow-y: auto;
 }
 
 @media (min-width: 768px) {
@@ -66,8 +67,14 @@
   transition: max-height var(--transition-base);
 }
 
+.mobile-nav-dropdown.hidden {
+  max-height: 0 !important;
+  display: none !important;
+}
+
 .mobile-nav-dropdown:not(.hidden) {
-  max-height: 500px;
+  max-height: 500px !important;
+  display: flex !important;
 }
 
 .mobile-nav-item {

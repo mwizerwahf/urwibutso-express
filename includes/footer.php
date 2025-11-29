@@ -45,6 +45,7 @@
 
 <!-- Global Scripts -->
 <script src="/urwibutso_exx/assets/js/global.js"></script>
+<script src="/urwibutso_exx/assets/js/ui-improvements.js"></script>
 <script src="/urwibutso_exx/assets/js/navigation.js"></script>
 <script src="/urwibutso_exx/assets/js/cart.js"></script>
 </body>

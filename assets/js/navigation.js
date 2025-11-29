@@ -6,6 +6,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     initializeSearchBar();
     initializeFilters();
+    initializeMobileMenu();
 });
 
 // Search functionality
@@ -143,4 +144,116 @@ function updatePriceDisplay() {
     if (priceMaxInput && priceMaxDisplay) {
         priceMaxDisplay.textContent = formatCurrency(priceMaxInput.value);
     }
+}
+
+// Mobile menu functionality
+function initializeMobileMenu() {
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavDropdownToggle = document.querySelector('.mobile-nav-dropdown-toggle');
+    const menuDropdown = document.getElementById('menuDropdown');
+    
+    console.log('Initializing mobile menu...');
+    console.log('Toggle button:', mobileMenuToggle);
+    console.log('Mobile nav:', mobileNav);
+    console.log('Dropdown toggle:', mobileNavDropdownToggle);
+    console.log('Dropdown:', menuDropdown);
+    
+    // Toggle mobile menu visibility
+    if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            console.log('Hamburger clicked');
+            mobileMenuToggle.classList.toggle('active');
+            
+            if (mobileNav) {
+                mobileNav.classList.toggle('active');
+                console.log('Mobile nav active:', mobileNav.classList.contains('active'));
+            }
+        });
+    }
+    
+    // Toggle menu dropdown
+    if (mobileNavDropdownToggle) {
+        mobileNavDropdownToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            console.log('Menu dropdown toggle clicked');
+            
+            if (menuDropdown) {
+                const isHidden = menuDropdown.classList.contains('hidden');
+                console.log('Current hidden state:', isHidden);
+                
+                menuDropdown.classList.toggle('hidden');
+                this.classList.toggle('active');
+                
+                console.log('New hidden state:', menuDropdown.classList.contains('hidden'));
+                console.log('Dropdown content:', menuDropdown.innerHTML);
+            }
+        });
+    }
+    
+    // Prevent closing menu when clicking inside dropdown
+    if (menuDropdown) {
+        menuDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+    
+    // Close menu when clicking on nav links (but not category links)
+    if (mobileNav) {
+        const mobileNavLinks = mobileNav.querySelectorAll('a.mobile-nav-link');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (mobileMenuToggle) {
+                    mobileMenuToggle.classList.remove('active');
+                }
+                mobileNav.classList.remove('active');
+                
+                // Reset dropdown
+                if (menuDropdown) {
+                    menuDropdown.classList.add('hidden');
+                }
+                if (mobileNavDropdownToggle) {
+                    mobileNavDropdownToggle.classList.remove('active');
+                }
+            });
+        });
+        
+        // Close menu when clicking on category items
+        const mobileNavItems = mobileNav.querySelectorAll('a.mobile-nav-item');
+        mobileNavItems.forEach(item => {
+            item.addEventListener('click', function() {
+                if (mobileMenuToggle) {
+                    mobileMenuToggle.classList.remove('active');
+                }
+                mobileNav.classList.remove('active');
+                
+                // Reset dropdown
+                if (menuDropdown) {
+                    menuDropdown.classList.add('hidden');
+                }
+                if (mobileNavDropdownToggle) {
+                    mobileNavDropdownToggle.classList.remove('active');
+                }
+            });
+        });
+    }
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+        if (mobileNav && !mobileNav.contains(e.target) && 
+            mobileMenuToggle && !mobileMenuToggle.contains(e.target)) {
+            mobileMenuToggle.classList.remove('active');
+            mobileNav.classList.remove('active');
+            
+            if (menuDropdown) {
+                menuDropdown.classList.add('hidden');
+            }
+            if (mobileNavDropdownToggle) {
+                mobileNavDropdownToggle.classList.remove('active');
+            }
+        }
+    });
 }
