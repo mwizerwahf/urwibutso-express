@@ -6,6 +6,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/includes/header.php'; ?>
 
 <link rel="stylesheet" href="/urwibutso_exx/assets/css/homepage.css">
+<link rel="stylesheet" href="/urwibutso_exx/assets/css/cards.css">
 
 <div class="container">
     <!-- Hero Section with Auto-Looping Slideshow -->
@@ -52,7 +53,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
             <h2 class="category-title">🌅 Breakfast</h2>
             <a href="/urwibutso_exx/products.php?category=breakfast" class="view-all-link">View All</a>
         </div>
-        <div class="products-grid" id="breakfastProducts">
+        <div class="products-grid card-variant-luxury" id="breakfastProducts">
             <!-- Products loaded dynamically -->
             <div class="product-card skeleton-product-card"></div>
             <div class="product-card skeleton-product-card"></div>
@@ -67,7 +68,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
             <h2 class="category-title">🍟 Snacks</h2>
             <a href="/urwibutso_exx/products.php?category=snacks" class="view-all-link">View All</a>
         </div>
-        <div class="products-grid" id="snacksProducts">
+        <div class="products-grid card-variant-playful" id="snacksProducts">
             <!-- Products loaded dynamically -->
             <div class="product-card skeleton-product-card"></div>
             <div class="product-card skeleton-product-card"></div>
@@ -82,7 +83,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
             <h2 class="category-title">🥤 Beverages</h2>
             <a href="/urwibutso_exx/products.php?category=beverages" class="view-all-link">View All</a>
         </div>
-        <div class="products-grid" id="beveragesProducts">
+        <div class="products-grid card-variant-modern" id="beveragesProducts">
             <!-- Products loaded dynamically -->
             <div class="product-card skeleton-product-card"></div>
             <div class="product-card skeleton-product-card"></div>
@@ -97,7 +98,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
             <h2 class="category-title">⭐ Popular Items</h2>
             <a href="/urwibutso_exx/products.php?popular=true" class="view-all-link">View All</a>
         </div>
-        <div class="products-grid" id="popularProducts">
+        <div class="products-grid card-variant-bold" id="popularProducts">
             <!-- Products loaded dynamically -->
             <div class="product-card skeleton-product-card"></div>
             <div class="product-card skeleton-product-card"></div>

@@ -87,7 +87,7 @@ function saveCartItems(items) {
     updateCartBadge();
 }
 
-function addToCart(productId, quantity = 1, modifiers = {}) {
+function addToCart(productId, quantity = 1, modifiers = {}, price = 0) {
     let cart = getCartItems();
     const existingItem = cart.find(item => 
         item.productId === productId && 
@@ -100,7 +100,8 @@ function addToCart(productId, quantity = 1, modifiers = {}) {
         cart.push({
             productId,
             quantity,
-            modifiers
+            modifiers,
+            price: price || 0
         });
     }
     

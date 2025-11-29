@@ -1,6 +1,8 @@
 <?php
 // includes/header.php - Main header with navigation and search
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">

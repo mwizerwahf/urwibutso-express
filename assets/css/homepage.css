@@ -172,27 +172,47 @@
 
 /* Product Grid */
 .products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  display: flex;
   gap: var(--spacing-lg);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.products-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.products-grid::-webkit-scrollbar-track {
+  background: var(--light);
+  border-radius: var(--radius-full);
+}
+
+.products-grid::-webkit-scrollbar-thumb {
+  background: var(--gray-light);
+  border-radius: var(--radius-full);
+}
+
+.products-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-dark);
 }
 
 @media (min-width: 576px) {
   .products-grid {
-    grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-lg);
   }
 }
 
 @media (min-width: 768px) {
   .products-grid {
-    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
   }
 }
 
 @media (min-width: 1024px) {
   .products-grid {
-    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-lg);
   }
 }
 
@@ -206,6 +226,8 @@
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
+  width: 160px;
 }
 
 .product-card:hover {

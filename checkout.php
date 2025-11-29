@@ -1,7 +1,9 @@
 <?php
 $page_title = "Checkout";
 include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 ?>
 
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/includes/header.php'; ?>
@@ -82,6 +84,8 @@ session_start();
             <!-- Step 2: Payment -->
             <div class="checkout-section" id="paymentSection" data-step="payment" style="display: none;">
                 <h2>Payment Method</h2>
+                <p style="color: var(--gray-dark); margin-bottom: var(--spacing-md);">Select your preferred payment
+                    method</p>
 
                 <div class="payment-methods">
                     <label class="payment-method">
@@ -114,54 +118,62 @@ session_start();
 
                 <!-- MTN MoMo Fields -->
                 <div class="payment-fields" id="mtn_momo_fields">
-                    <h4>MTN MoMo Details</h4>
-                    <div class="form-two-columns form-full-width">
-                        <div class="payment-input-group form-full-width">
-                            <label>Phone Number</label>
-                            <input type="tel" placeholder="+250 7XX XXX XXX" required>
+                    <h4>MTN MoMo Payment</h4>
+                    <div class="payment-info-box">
+                        <p><strong>To complete your payment:</strong></p>
+                        <ol>
+                            <li>Dial <strong>*182#</strong> on your MTN phone</li>
+                            <li>Select <strong>My Wallet</strong></li>
+                            <li>Enter the amount shown below</li>
+                            <li>Complete the transaction</li>
+                        </ol>
+                        <div class="amount-display">
+                            <span>Amount to pay:</span>
+                            <strong id="mtn_amount">RFr 0</strong>
                         </div>
-                        <div class="payment-input-group form-full-width">
-                            <label>PIN (4 digits)</label>
-                            <input type="password" placeholder="••••" maxlength="4" required>
-                        </div>
+                    </div>
+                    <div class="payment-input-group form-full-width">
+                        <label>Phone Number (for confirmation)</label>
+                        <input type="tel" placeholder="+250712345678" required>
                     </div>
                 </div>
 
                 <!-- Airtel Money Fields -->
                 <div class="payment-fields" id="airtel_money_fields">
-                    <h4>Airtel Money Details</h4>
-                    <div class="form-two-columns form-full-width">
-                        <div class="payment-input-group form-full-width">
-                            <label>Phone Number</label>
-                            <input type="tel" placeholder="+250 7XX XXX XXX" required>
+                    <h4>Airtel Money Payment</h4>
+                    <div class="payment-info-box">
+                        <p><strong>To complete your payment:</strong></p>
+                        <ol>
+                            <li>Dial <strong>*143#</strong> on your Airtel phone</li>
+                            <li>Select <strong>Money</strong></li>
+                            <li>Enter the amount shown below</li>
+                            <li>Complete the transaction</li>
+                        </ol>
+                        <div class="amount-display">
+                            <span>Amount to pay:</span>
+                            <strong id="airtel_amount">RFr 0</strong>
                         </div>
-                        <div class="payment-input-group form-full-width">
-                            <label>PIN (4 digits)</label>
-                            <input type="password" placeholder="••••" maxlength="4" required>
-                        </div>
+                    </div>
+                    <div class="payment-input-group form-full-width">
+                        <label>Phone Number (for confirmation)</label>
+                        <input type="tel" placeholder="+250712345678" required>
                     </div>
                 </div>
 
                 <!-- Card Fields -->
                 <div class="payment-fields" id="card_fields">
-                    <h4>Card Details</h4>
-                    <div class="payment-input-group form-full-width">
-                        <label>Card Number</label>
-                        <input type="text" placeholder="4111 1111 1111 1111" maxlength="19" required>
-                    </div>
-                    <div class="form-two-columns form-full-width">
-                        <div class="payment-input-group">
-                            <label>Expiry Date</label>
-                            <input type="text" placeholder="MM/YY" maxlength="5" required>
-                        </div>
-                        <div class="payment-input-group">
-                            <label>CVV</label>
-                            <input type="text" placeholder="123" maxlength="3" required>
-                        </div>
+                    <h4>Card Payment</h4>
+                    <div class="payment-info-box">
+                        <p><strong>Your payment is secure.</strong> You will be redirected to our secure payment gateway
+                            to complete the transaction.</p>
                     </div>
                     <div class="payment-input-group form-full-width">
                         <label>Cardholder Name</label>
-                        <input type="text" required>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="payment-input-group form-full-width">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
                     </div>
                 </div>
 

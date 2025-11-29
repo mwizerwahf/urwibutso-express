@@ -15,10 +15,13 @@ function initializeQuantityControls() {
         if (e.target.classList.contains('btn-add-to-cart')) {
             const productCard = e.target.closest('.product-card');
             const productId = productCard.dataset.productId;
+            const price = parseFloat(productCard.dataset.price) || 0;
             const quantityInput = productCard.querySelector('.quantity-input');
             const quantity = parseInt(quantityInput.value) || 1;
             
-            addToCart(productId, quantity);
+            console.log('Adding to cart:', { productId, price, quantity });
+            
+            addToCart(productId, quantity, {}, price);
             
             // Visual feedback
             e.target.classList.add('btn-loading');

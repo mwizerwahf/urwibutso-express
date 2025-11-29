@@ -5,6 +5,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
 
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/includes/header.php'; ?>
 
+<link rel="stylesheet" href="/urwibutso_exx/assets/css/cards.css">
+<link rel="stylesheet" href="/urwibutso_exx/assets/css/card-variations.css">
 <link rel="stylesheet" href="/urwibutso_exx/assets/css/products.css">
 
 <div class="container">
@@ -57,7 +59,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/urwibutso_exx/database/config.php';
             </div>
 
             <!-- Products Grid -->
-            <div class="products-display">
+            <div class="products-display card-variant-modern">
                 <!-- Products loaded here -->
             </div>
 

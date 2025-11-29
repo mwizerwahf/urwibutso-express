@@ -1,0 +1,446 @@
+/* ===========================
+   CARD DESIGN VARIATIONS
+   Alternative Styles & Themes
+   =========================== */
+
+/* ===========================
+   VARIATION 1: MINIMAL ELEGANT
+   Subtler design, more professional
+   =========================== */
+
+.card-variant-minimal .product-card {
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: none;
+  border: 1px solid var(--gray-light);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card-variant-minimal .product-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transform: translateY(-4px);
+}
+
+.card-variant-minimal .product-image {
+  transition: none;
+}
+
+.card-variant-minimal .product-card:hover .product-image {
+  transform: none;
+}
+
+.card-variant-minimal .add-to-cart-btn {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+/* ===========================
+   VARIATION 2: BOLD & VIBRANT
+   High contrast, eye-catching
+   =========================== */
+
+.card-variant-bold .product-card {
+  background: linear-gradient(135deg, var(--white) 0%, rgba(255, 184, 0, 0.05) 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(255, 107, 53, 0.2);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.card-variant-bold .product-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 20px 50px rgba(255, 107, 53, 0.3);
+  transform: translateY(-16px) scale(1.04);
+}
+
+.card-variant-bold .product-name {
+  font-weight: 800;
+  font-size: var(--font-size-base);
+}
+
+.card-variant-bold .discount-badge {
+  background: linear-gradient(135deg, var(--error) 0%, #c0392b 100%);
+  box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+  border: 3px solid var(--white);
+  font-size: var(--font-size-sm);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* ===========================
+   VARIATION 3: DARK MODE
+   Perfect for dark theme sites
+   =========================== */
+
+.card-variant-dark .product-card {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.card-variant-dark .product-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+}
+
+.card-variant-dark .product-image-container {
+  background: linear-gradient(135deg, #3a3a3a 0%, #2f2f2f 100%);
+}
+
+.card-variant-dark .product-name {
+  color: var(--white);
+}
+
+.card-variant-dark .product-category,
+.card-variant-dark .rating-count {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.card-variant-dark .product-price-section {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===========================
+   VARIATION 4: LUXURY PREMIUM
+   High-end, sophisticated design
+   =========================== */
+
+.card-variant-luxury .product-card {
+  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+  border-radius: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03), 0 8px 20px rgba(0, 0, 0, 0.08);
+  border: 2px solid rgba(255, 184, 0, 0.2);
+  padding: 2px;
+}
+
+.card-variant-luxury .product-image-container {
+  background: linear-gradient(135deg, #f9f9f9 0%, #efefef 100%);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.card-variant-luxury .product-info {
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.card-variant-luxury .product-category {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.card-variant-luxury .product-name {
+  font-family: 'Georgia', serif;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.card-variant-luxury .product-price {
+  font-family: 'Georgia', serif;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.card-variant-luxury .add-to-cart-btn {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: var(--spacing-lg);
+}
+
+.card-variant-luxury .discount-badge {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border: 2px solid var(--white);
+  box-shadow: 0 4px 16px rgba(255, 107, 53, 0.3);
+  font-size: var(--font-size-xs);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===========================
+   VARIATION 5: MODERN MINIMAL
+   Clean, contemporary look
+   =========================== */
+
+.card-variant-modern .product-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-variant-modern .product-card:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-8px);
+  border-color: rgba(255, 107, 53, 0.1);
+}
+
+.card-variant-modern .product-image-container {
+  background: linear-gradient(135deg, var(--light) 0%, #f5f5f5 100%);
+  aspect-ratio: 1;
+}
+
+.card-variant-modern .product-info {
+  padding: var(--spacing-md);
+}
+
+.card-variant-modern .product-category {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary);
+  letter-spacing: 0.5px;
+}
+
+.card-variant-modern .product-name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--dark);
+}
+
+.card-variant-modern .add-to-cart-btn {
+  background: var(--primary);
+  border-radius: 8px;
+  font-weight: 600;
+  padding: var(--spacing-md);
+}
+
+/* ===========================
+   VARIATION 6: PLAYFUL & FUN
+   Rounded, friendly design
+   =========================== */
+
+.card-variant-playful .product-card {
+  background: linear-gradient(135deg, var(--white) 0%, rgba(255, 184, 0, 0.1) 100%);
+  border-radius: 32px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  border: none;
+}
+
+.card-variant-playful .product-card:hover {
+  transform: translateY(-12px) rotate(-2deg);
+  box-shadow: 0 20px 50px rgba(255, 107, 53, 0.25);
+}
+
+.card-variant-playful .product-image-container {
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255, 184, 0, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
+}
+
+.card-variant-playful .product-image {
+  border-radius: 28px;
+}
+
+.card-variant-playful .discount-badge {
+  border-radius: var(--radius-full);
+  padding: 8px 16px;
+  background: linear-gradient(135deg, var(--error) 0%, #c0392b 100%);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+  font-size: var(--font-size-xs);
+}
+
+.card-variant-playful .add-to-cart-btn {
+  border-radius: 20px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+}
+
+.card-variant-playful .product-like-btn {
+  border-radius: var(--radius-full);
+  width: 44px;
+  height: 44px;
+  font-size: 1.3em;
+}
+
+/* ===========================
+   VARIATION 7: CARD WITH SHADOW DEPTH
+   Multi-layer shadow effect
+   =========================== */
+
+.card-variant-shadow .product-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 4px 8px rgba(0, 0, 0, 0.06),
+    0 8px 16px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  position: relative;
+}
+
+.card-variant-shadow .product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.card-variant-shadow .product-card:hover {
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.08),
+    0 8px 16px rgba(0, 0, 0, 0.12),
+    0 16px 32px rgba(255, 107, 53, 0.2);
+  transform: translateY(-10px);
+}
+
+/* ===========================
+   VARIATION 8: BORDERLESS CLEAN
+   No borders, very minimal
+   =========================== */
+
+.card-variant-borderless .product-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: none;
+  overflow: visible;
+}
+
+.card-variant-borderless .product-card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  transform: translateY(-8px);
+}
+
+.card-variant-borderless .product-image-container {
+  background: var(--light);
+  border-radius: 16px;
+}
+
+.card-variant-borderless .discount-badge {
+  border-radius: 8px;
+  background: var(--error);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+/* ===========================
+   VARIATION 9: CARD WITH GRADIENT BORDER
+   Colored border gradient effect
+   =========================== */
+
+.card-variant-gradient-border .product-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.card-variant-gradient-border .product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.card-variant-gradient-border .product-card:hover::before {
+  opacity: 1;
+}
+
+.card-variant-gradient-border .product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(255, 107, 53, 0.2);
+}
+
+/* ===========================
+   RESPONSIVE CARD ADJUSTMENTS
+   =========================== */
+
+@media (max-width: 768px) {
+  .card-variant-luxury .product-card {
+    border-radius: 16px;
+  }
+
+  .card-variant-playful .product-card {
+    border-radius: 24px;
+  }
+
+  .card-variant-playful .product-card:hover {
+    transform: translateY(-8px) rotate(0deg);
+  }
+
+  .card-variant-bold .product-card:hover {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+/* ===========================
+   USAGE GUIDE
+   =========================== */
+
+/*
+VARIATION USAGE:
+
+1. MINIMAL ELEGANT
+   Use: Professional sites, B2B
+   Add class: card-variant-minimal to container
+   <div class="products-display card-variant-minimal">
+
+2. BOLD & VIBRANT
+   Use: Fashion, lifestyle, modern brands
+   Add class: card-variant-bold to container
+   <div class="products-display card-variant-bold">
+
+3. DARK MODE
+   Use: Dark theme websites
+   Add class: card-variant-dark to container
+   <div class="products-display card-variant-dark">
+
+4. LUXURY PREMIUM
+   Use: High-end products, premium services
+   Add class: card-variant-luxury to container
+   <div class="products-display card-variant-luxury">
+
+5. MODERN MINIMAL
+   Use: Tech, SaaS, startups
+   Add class: card-variant-modern to container
+   <div class="products-display card-variant-modern">
+
+6. PLAYFUL & FUN
+   Use: Kids products, casual brands
+   Add class: card-variant-playful to container
+   <div class="products-display card-variant-playful">
+
+7. SHADOW DEPTH
+   Use: Creative, design-focused sites
+   Add class: card-variant-shadow to container
+   <div class="products-display card-variant-shadow">
+
+8. BORDERLESS CLEAN
+   Use: Apple-style minimalism
+   Add class: card-variant-borderless to container
+   <div class="products-display card-variant-borderless">
+
+9. GRADIENT BORDER
+   Use: Modern, trendy sites
+   Add class: card-variant-gradient-border to container
+   <div class="products-display card-variant-gradient-border">
+
+MIXED USAGE:
+Combine variations on different sections:
+<section class="products-grid card-variant-luxury">
+  <!-- Featured products with luxury style -->
+</section>
+
+<section class="products-grid card-variant-modern">
+  <!-- Regular products with modern style -->
+</section>
+*/

@@ -21,6 +21,7 @@ let orderData = {
 document.addEventListener('DOMContentLoaded', function() {
     initializeCheckout();
     loadOrderSummary();
+    restoreFormData();
     
     // Close modals
     document.querySelectorAll('.modal-close').forEach(btn => {
@@ -35,7 +36,76 @@ document.addEventListener('DOMContentLoaded', function() {
             this.closest('.modal').classList.remove('active');
         });
     });
+    
+    // Save form data on input changes
+    document.querySelectorAll('input, select, textarea').forEach(field => {
+        field.addEventListener('change', saveFormData);
+        field.addEventListener('input', saveFormData);
+    });
 });
+
+// Save form data to localStorage
+function saveFormData() {
+    const formData = {
+        firstName: document.getElementById('firstName')?.value || '',
+        lastName: document.getElementById('lastName')?.value || '',
+        phoneNumber: document.getElementById('phoneNumber')?.value || '',
+        email: document.getElementById('email')?.value || '',
+        plateNumber: document.getElementById('plateNumber')?.value || '',
+        direction: document.getElementById('direction')?.value || '',
+        estimatedArrival: document.getElementById('estimatedArrival')?.value || '',
+        paymentMethod: document.querySelector('input[name="paymentMethod"]:checked')?.value || ''
+    };
+    localStorage.setItem('checkoutFormData', JSON.stringify(formData));
+}
+
+// Restore form data from localStorage
+function restoreFormData() {
+    const savedData = localStorage.getItem('checkoutFormData');
+    if (!savedData) return;
+    
+    try {
+        const formData = JSON.parse(savedData);
+        
+        if (formData.firstName && document.getElementById('firstName')) {
+            document.getElementById('firstName').value = formData.firstName;
+            orderData.firstName = formData.firstName;
+        }
+        if (formData.lastName && document.getElementById('lastName')) {
+            document.getElementById('lastName').value = formData.lastName;
+            orderData.lastName = formData.lastName;
+        }
+        if (formData.phoneNumber && document.getElementById('phoneNumber')) {
+            document.getElementById('phoneNumber').value = formData.phoneNumber;
+            orderData.phoneNumber = formData.phoneNumber;
+        }
+        if (formData.email && document.getElementById('email')) {
+            document.getElementById('email').value = formData.email;
+            orderData.email = formData.email;
+        }
+        if (formData.plateNumber && document.getElementById('plateNumber')) {
+            document.getElementById('plateNumber').value = formData.plateNumber;
+            orderData.plateNumber = formData.plateNumber;
+        }
+        if (formData.direction && document.getElementById('direction')) {
+            document.getElementById('direction').value = formData.direction;
+            orderData.direction = formData.direction;
+        }
+        if (formData.estimatedArrival && document.getElementById('estimatedArrival')) {
+            document.getElementById('estimatedArrival').value = formData.estimatedArrival;
+            orderData.estimatedArrival = formData.estimatedArrival;
+        }
+        if (formData.paymentMethod) {
+            const paymentInput = document.querySelector(`input[value="${formData.paymentMethod}"]`);
+            if (paymentInput) {
+                paymentInput.checked = true;
+                selectPaymentMethod(formData.paymentMethod);
+            }
+        }
+    } catch (e) {
+        console.error('Error restoring form data:', e);
+    }
+}
 
 function initializeCheckout() {
     // Set up payment method buttons
@@ -136,6 +206,14 @@ function selectPaymentMethod(method) {
     
     document.querySelector(`input[value="${method}"]`).nextElementSibling.classList.add('active');
     
+    // Update payment amount displays
+    const formattedAmount = `RFr ${Math.round(orderData.total).toLocaleString()}`;
+    const mtnAmountEl = document.getElementById('mtn_amount');
+    const airtelAmountEl = document.getElementById('airtel_amount');
+    
+    if (mtnAmountEl) mtnAmountEl.textContent = formattedAmount;
+    if (airtelAmountEl) airtelAmountEl.textContent = formattedAmount;
+    
     orderData.paymentMethod = method;
 }
 
@@ -188,6 +266,17 @@ function proceedToPayment() {
     document.getElementById('confirmationModal').classList.remove('active');
     switchCheckoutStep('confirmation');
     
+    // Hide the "Pay Now" button and show success message
+    const payNowButton = document.querySelector('.confirmation-actions .btn-primary');
+    const cancelButton = document.querySelector('.confirmation-actions .btn-outline');
+    
+    if (payNowButton) {
+        payNowButton.style.display = 'none';
+    }
+    if (cancelButton) {
+        cancelButton.style.display = 'none';
+    }
+    
     // Show confirmation section
     const confirmationDetails = `
         <div class="confirmation-items">
@@ -212,6 +301,9 @@ function proceedToPayment() {
     `;
     
     document.getElementById('confirmationDetails').innerHTML = confirmationDetails;
+    
+    // Show success notification
+    showNotification('Order confirmed successfully!', 'success');
 }
 
 function getPaymentMethodName() {
